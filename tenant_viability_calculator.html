@@ -117,6 +117,43 @@
             padding: 32px;
             display: flex;
             flex-direction: column;
+            /* Sticky Desktop */
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        /* Mobile Floating Footer */
+        .mobile-footer {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border);
+            padding: 16px 20px;
+            box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding-bottom: 80px;
+                /* Space for footer */
+            }
+
+            .mobile-footer {
+                display: flex;
+            }
+
+            .results {
+                position: static;
+                /* Disable sticky on mobile */
+            }
         }
 
         .result-row {
@@ -540,6 +577,22 @@
                     insight += "✅ <b>Achievable Price:</b> Ticket under $500.";
                 }
                 document.getElementById('insightText').innerHTML = insight;
+
+                // Mobile Footer Update
+                const mobProfit = document.getElementById('mobProfit');
+                const mobStatus = document.getElementById('mobStatus');
+                if (mobProfit) {
+                    mobProfit.innerText = formatCurrency(netProfit);
+                    mobProfit.style.color = netProfit >= 0 ? 'var(--success)' : 'var(--danger)';
+
+                    if (seatedCustomers > maxDailyCustomers) {
+                        mobStatus.innerText = "⚠️ Over Cap";
+                        mobStatus.style.color = "var(--danger)";
+                    } else {
+                        mobStatus.innerText = "✅ Cap Safe";
+                        mobStatus.style.color = "var(--success)";
+                    }
+                }
             }
 
             // Listeners
@@ -597,6 +650,13 @@
             calculate();
         </script>
 
+        <div class="mobile-footer">
+            <div style="display: flex; flex-direction: column;">
+                <div style="font-size: 11px; color: var(--text-secondary);">NET PROFIT</div>
+                <div style="font-size: 16px; font-weight: 700; color: var(--success);" id="mobProfit">--</div>
+            </div>
+            <div style="font-size: 13px; font-weight: 600;" id="mobStatus">--</div>
+        </div>
 </body>
 
 </html>
