@@ -15,7 +15,6 @@
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
             --accent: #818cf8;
-            /* Indigo accent for business */
             --success: #34d399;
             --warning: #fbbf24;
             --danger: #f87171;
@@ -40,17 +39,44 @@
             border-radius: 24px;
             padding: 40px;
             width: 100%;
-            max-width: 900px;
+            max-width: 1400px;
+            /* Increased max-width for 3 columns */
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             border: 1px solid rgba(255, 255, 255, 0.05);
             display: grid;
-            grid-template-columns: 1fr 1.2fr;
+            grid-template-columns: 1fr 1fr 1.2fr;
+            /* 3 Column Layout */
             gap: 40px;
+            align-items: start;
+            /* align top */
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr 1fr;
+                /* 2 cols on tablet */
+            }
+
+            .results {
+                grid-column: 2;
+                grid-row: 1 / span 2;
+            }
+        }
+
+        @media (max-width: 850px) {
             .container {
                 grid-template-columns: 1fr;
+                /* 1 col on mobile */
+                padding-bottom: 80px;
+            }
+
+            .results {
+                position: static;
+                grid-column: 1;
+            }
+
+            .mobile-footer {
+                display: flex;
             }
         }
 
@@ -77,6 +103,18 @@
             font-weight: 700;
             border-bottom: 1px solid var(--border);
             padding-bottom: 8px;
+            grid-column: 1 / -1;
+            /* Title spans full width of sub-grid if needed */
+        }
+
+        .column-section {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .inputs-block {
+            /* Grouping inputs visually */
         }
 
         .input-group {
@@ -117,7 +155,6 @@
             padding: 32px;
             display: flex;
             flex-direction: column;
-            /* Sticky Desktop */
             position: sticky;
             top: 20px;
             height: fit-content;
@@ -137,23 +174,6 @@
             z-index: 100;
             justify-content: space-between;
             align-items: center;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                grid-template-columns: 1fr;
-                padding-bottom: 80px;
-                /* Space for footer */
-            }
-
-            .mobile-footer {
-                display: flex;
-            }
-
-            .results {
-                position: static;
-                /* Disable sticky on mobile */
-            }
         }
 
         .result-row {
@@ -206,457 +226,447 @@
 <body>
 
     <div class="container">
-        <div class="inputs">
-            <h1>Tenant Viability</h1>
-            <p class="subtitle">Can a tenant afford the rent hike required for your 500w renovation?</p>
 
-            <div class="section-title">Investment Logic</div>
+        <!-- COLUMN 1: Setup & Capacity -->
+        <div class="column-section">
+            <div class="inputs-block">
+                <h1>Tenant Viability</h1>
+                <p class="subtitle">Can a tenant afford the 500w renovation?</p>
 
-            <div class="input-group">
-                <label>Renovation Cost (TWD)</label>
-                <input type="number" id="renoCost" value="5000000">
-            </div>
+                <div class="section-title">1. Investment & Model</div>
 
-            <div class="input-group">
-                <label>Desired Payback Period (Years)</label>
-                <input type="number" id="paybackYears" value="7">
-                <small style="color: grey; display: block; margin-top: 4px;">Standard for commerical reno is 5-10
-                    years.</small>
-            </div>
-
-            <div class="section-title">Tenant Business Model</div>
-
-            <div class="input-group">
-                <label>Target Tenant Type</label>
-                <select id="tenantType">
-                    <option value="0.12" data-turnover="3.0" data-density="1.5" data-takeout="20">Cafe / F&B (12% Rent,
-                        3x Turn)</option>
-                    <option value="0.15" data-turnover="2.0" data-density="1.3" data-takeout="0">Retail / Shop (15%
-                        Rent, 2x Turn)
-                    </option>
-                    <option value="0.08" data-turnover="4.0" data-density="1.2" data-takeout="0">High-End Clinic (8%
-                        Rent, 4x Turn)
-                    </option>
-                    <option value="0.20" data-turnover="5.0" data-density="2.0" data-takeout="90">Bubble Tea / Takeout
-                        (20% Rent, 5x Turn)
-                    </option>
-                    <option value="0.15" data-turnover="1.0" data-density="1.3" data-takeout="0" selected>Board Game
-                        Shop (15% Rent, 1x
-                        Turn)</option>
-                    <option value="0.13" data-turnover="1.5" data-density="1.8" data-takeout="5">Bar / Bistro (13% Rent,
-                        1.5x Turn)
-                    </option>
-                </select>
-                <small style="color: grey; display: block; margin-top: 4px;">Selecting type updates Capacity
-                    presets.</small>
-            </div>
-
-            <div class="input-group">
-                <label>Est. Daily Customers (Traffic)</label>
-                <input type="number" id="dailyCustomers" value="50">
-                <input type="range" id="trafficSlider" min="10" max="200" value="50"
-                    style="width: 100%; margin-top: 8px; accent-color: var(--accent);">
-            </div>
-
-            <div class="input-group">
-                <label>Takeout Ratio (%)</label>
-                <div style="display: flex; gap: 10px; align-items: center;">
-                    <input type="range" id="takeoutSlider" min="0" max="100" value="10"
-                        style="flex-grow: 1; accent-color: var(--success);">
-                    <input type="number" id="takeoutInput" value="10" style="width: 80px;">
+                <div class="input-group">
+                    <label>Renovation Cost (TWD)</label>
+                    <input type="number" id="renoCost" value="5000000">
                 </div>
-                <small style="color: grey;">Takeout customers don't occupy seats.</small>
-            </div>
-        </div>
 
-        <div class="inputs" style="margin-top: 40px; border-top: 1px solid var(--border); padding-top: 40px;">
-            <div class="section-title">Labor & Operating Costs (Monthly)</div>
-            <div class="input-group">
-                <label>Manager (Count x Salary)</label>
-                <div style="display: flex; gap: 10px;">
-                    <input type="number" id="managerCount" value="1" placeholder="Count">
-                    <input type="number" id="managerSalary" value="55000" placeholder="Salary">
+                <div class="input-group">
+                    <label>Desired Payback Period (Years)</label>
+                    <input type="number" id="paybackYears" value="7">
+                    <small style="color: grey;">Standard: 5-10 years.</small>
+                </div>
+
+                <div class="input-group">
+                    <label>Target Tenant Type</label>
+                    <select id="tenantType">
+                        <option value="0.12" data-turnover="3.0" data-density="1.5" data-takeout="20">Cafe / F&B (12%
+                            Rent, 3x Turn)</option>
+                        <option value="0.15" data-turnover="2.0" data-density="1.3" data-takeout="0">Retail / Shop (15%
+                            Rent, 2x Turn)</option>
+                        <option value="0.08" data-turnover="4.0" data-density="1.2" data-takeout="0">High-End Clinic (8%
+                            Rent, 4x Turn)</option>
+                        <option value="0.20" data-turnover="5.0" data-density="2.0" data-takeout="90">Bubble Tea /
+                            Takeout (20% Rent, 5x Turn)</option>
+                        <option value="0.15" data-turnover="1.0" data-density="1.3" data-takeout="0" selected>Board Game
+                            Shop (15% Rent, 1x Turn)</option>
+                        <option value="0.13" data-turnover="1.5" data-density="1.8" data-takeout="5">Bar / Bistro (13%
+                            Rent, 1.5x Turn)</option>
+                    </select>
                 </div>
             </div>
-            <div class="input-group">
-                <label>Full Time Staff (Count x Salary)</label>
-                <div style="display: flex; gap: 10px;">
-                    <input type="number" id="ftCount" value="2" placeholder="Count">
-                    <input type="number" id="ftSalary" value="42000" placeholder="Salary">
-                </div>
-            </div>
-            <div class="input-group">
-                <label>Part Time (Daily Hours x Hourly Rate)</label>
-                <div style="display: flex; gap: 10px;">
-                    <input type="number" id="ptHours" value="16" placeholder="Daily Hours">
-                    <input type="number" id="ptRate" value="200" placeholder="Hourly Rate">
-                </div>
-            </div>
-            <div class="input-group">
-                <label>Employer Content (Labor/Health/Pension %)</label>
-                <input type="number" id="laborOncost" value="0.20" step="0.01">
-                <small style="color: grey;">~18-20% is standard overhead.</small>
-            </div>
-        </div>
 
-        <div class="inputs" style="margin-top: 40px; border-top: 1px solid var(--border); padding-top: 40px;">
-            <div class="section-title">Hidden Costs & Overheads</div>
+            <div class="inputs-block">
+                <div class="section-title">2. Space & Traffic</div>
 
-            <div class="input-group">
-                <label>Delivery Platform Usage (% of Takeout)</label>
-                <div style="display: flex; gap: 10px; align-items: center;">
-                    <input type="range" id="deliverySlider" min="0" max="100" value="0"
-                        style="flex-grow: 1; accent-color: var(--warning);">
-                    <input type="number" id="deliveryInput" value="0" style="width: 80px;">
-                </div>
-                <small style="color: grey;">Orders via UberEats/Foodpanda.</small>
-            </div>
-            <div class="input-group">
-                <label>Platform Commission (%)</label>
-                <input type="number" id="platformFee" value="35">
-                <small style="color: grey;">High cost: usually 32-35%.</small>
-            </div>
-
-            <div class="input-group">
-                <label>Utilities, Tax & Marketing (% of Rev)</label>
-                <input type="number" id="overheadPc" value="15">
-                <small style="color: grey;">5% VAT + 5% Utilities + 5% Marketing.</small>
-            </div>
-
-            <div class="inputs" style="margin-top: 40px; border-top: 1px solid var(--border); padding-top: 40px;">
-                <div class="section-title">Capacity Planning</div>
                 <div class="input-group">
                     <label>Total Space (Ping)</label>
                     <input type="number" id="totalPing" value="35">
                 </div>
+
+                <div class="input-group">
+                    <label>Est. Daily Customers (Traffic)</label>
+                    <input type="number" id="dailyCustomers" value="50">
+                    <input type="range" id="trafficSlider" min="10" max="200" value="50"
+                        style="width: 100%; margin-top: 8px; accent-color: var(--accent);">
+                </div>
+
+                <div class="input-group">
+                    <label>Takeout Ratio (%)</label>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="range" id="takeoutSlider" min="0" max="100" value="10"
+                            style="flex-grow: 1; accent-color: var(--success);">
+                        <input type="number" id="takeoutInput" value="10" style="width: 80px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUMN 2: Costs -->
+        <div class="column-section">
+            <div class="inputs-block">
+                <div class="section-title">3. Labor (Monthly)</div>
+                <div class="input-group">
+                    <label>Manager (Count x Salary)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="managerCount" value="1" placeholder="Count">
+                        <input type="number" id="managerSalary" value="55000" placeholder="Salary">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Full Time Staff (Count x Salary)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="ftCount" value="2" placeholder="Count">
+                        <input type="number" id="ftSalary" value="42000" placeholder="Salary">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Part Time (Daily Hours x Hourly Rate)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="number" id="ptHours" value="16" placeholder="Daily Hours">
+                        <input type="number" id="ptRate" value="200" placeholder="Hourly Rate">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Employer Overhead (Labor/Health %)</label>
+                    <input type="number" id="laborOncost" value="0.20" step="0.01">
+                </div>
+            </div>
+
+            <div class="inputs-block">
+                <div class="section-title">4. Hidden Costs</div>
+
+                <div class="input-group">
+                    <label>Delivery Platform Usage (% of Takeout)</label>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="range" id="deliverySlider" min="0" max="100" value="0"
+                            style="flex-grow: 1; accent-color: var(--warning);">
+                        <input type="number" id="deliveryInput" value="0" style="width: 80px;">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Platform Commission (%)</label>
+                    <input type="number" id="platformFee" value="35">
+                </div>
+
+                <div class="input-group">
+                    <label>Utilities, Tax & Marketing (% of Rev)</label>
+                    <input type="number" id="overheadPc" value="15">
+                </div>
+            </div>
+
+            <div class="inputs-block">
+                <div class="section-title">Advanced: Capacity</div>
                 <div class="input-group">
                     <label>Dining Area Ratio (0.0 - 1.0)</label>
                     <input type="number" id="diningRatio" value="0.7" step="0.1">
-                    <small style="color: grey;">Kitchen takes ~30% usually.</small>
                 </div>
                 <div class="input-group">
                     <label>Seating Density (Seats per Ping)</label>
                     <input type="number" id="density" value="1.5" step="0.1">
-                    <small style="color: grey;">1.3 - 2.0 is standard.</small>
                 </div>
                 <div class="input-group">
                     <label>Daily Turnover (turns per seat)</label>
                     <input type="number" id="turnover" value="3.0" step="0.5">
-                    <small style="color: grey;">Lunch + Dinner + Late Night?</small>
                 </div>
-            </div>
-
-            <div class="results">
-                <div class="section-title">Financial Requirements</div>
-
-                <div class="result-row">
-                    <div class="result-label">Base Rent (White Box)</div>
-                    <div class="result-value">89,000 / mo</div>
-                </div>
-
-                <div class="result-row">
-                    <div class="result-label">+ Extra Rent for Reno</div>
-                    <div class="result-value" id="extraRent">--</div>
-                </div>
-
-                <div class="result-row">
-                    <div class="result-label">= Total Required Rent</div>
-                    <div class="result-value" id="totalRent" style="color: var(--success);">--</div>
-                </div>
-
-                <div class="section-title" style="margin-top: 20px;">Physical Limits</div>
-                <div class="result-row">
-                    <div class="result-label">Max Physical Seats</div>
-                    <div class="result-value" id="maxSeats">--</div>
-                </div>
-                <div class="result-row">
-                    <div class="result-label">Max Daily Customers</div>
-                    <div class="result-value" id="maxDailyCustomers">--</div>
-                    <small style="display: block; width: 100%; text-align: right; color: grey;">(at current
-                        turnover)</small>
-                </div>
-
-                <div class="section-title" style="margin-top: 20px;">Tenant Monthly P&L</div>
-                <div class="result-row">
-                    <div class="result-label">Gross Revenue (Est)</div>
-                    <div class="result-value" id="plRevenue">--</div>
-                </div>
-                <div class="result-row">
-                    <div class="result-label">- Total Rent</div>
-                    <div class="result-value" id="plRent" style="color: var(--danger);">--</div>
-                </div>
-                <div class="result-row">
-                    <div class="result-label">- Staffing Cost</div>
-                    <div class="result-value" id="plStaff" style="color: var(--danger);">--</div>
-                </div>
-                <div class="result-row">
-                    <div class="result-label">- COGS (30%)</div>
-                    <div class="result-value" id="plCogs" style="color: var(--danger);">--</div>
-                </div>
-                <div class="result-row">
-                    <div class="result-label">- Platform Comm.</div>
-                    <div class="result-value" id="plPlatform" style="color: var(--danger);">--</div>
-                </div>
-                <div class="result-row">
-                    <div class="result-label">- Util & Tax (15%)</div>
-                    <div class="result-value" id="plOverhead" style="color: var(--danger);">--</div>
-                </div>
-                <div class="result-row" style="border-top: 1px solid white; padding-top: 10px;">
-                    <div class="result-label">Net Profit (EBITDA)</div>
-                    <div class="result-value" id="plProfit">--</div>
-                </div>
-
-                <div class="section-title" style="margin-top: 20px;">Tenant Economics</div>
-
-                <div class="result-row">
-                    <div class="result-label">Required Monthly Revenue</div>
-                    <div class="result-value" id="monthlyRevenue">--</div>
-                </div>
-
-                <div class="highlight-box">
-                    <div class="final-label">Required Average Ticket Price</div>
-                    <div class="final-number" id="ticketPrice">--</div>
-                    <div class="final-label">per customer</div>
-                </div>
-
-                <p id="insightText" style="margin-top: 20px; font-size: 13px; line-height: 1.5; color: #94a3b8;"></p>
             </div>
         </div>
 
-        <script>
-            const renoInput = document.getElementById('renoCost');
-            const paybackInput = document.getElementById('paybackYears');
-            const tenantSelect = document.getElementById('tenantType');
-            const customersInput = document.getElementById('dailyCustomers');
-            const slider = document.getElementById('trafficSlider');
+        <!-- COLUMN 3: Results -->
+        <div class="results">
+            <div class="section-title">Financial Requirements</div>
 
-            // Capacity Elements
-            const totalPingInput = document.getElementById('totalPing');
-            const diningRatioInput = document.getElementById('diningRatio');
-            const densityInput = document.getElementById('density');
-            const turnoverInput = document.getElementById('turnover');
+            <div class="result-row">
+                <div class="result-label">Base Rent (White Box)</div>
+                <div class="result-value">89,000 / mo</div>
+            </div>
 
-            const BASE_RENT = 89000; // From previous research
+            <div class="result-row">
+                <div class="result-label">+ Extra Rent for Reno</div>
+                <div class="result-value" id="extraRent">--</div>
+            </div>
 
-            function formatCurrency(num) {
-                return new Intl.NumberFormat('zh-TW', { style: 'currency', currency: 'TWD', minimumFractionDigits: 0 }).format(num);
+            <div class="result-row">
+                <div class="result-label">= Total Required Rent</div>
+                <div class="result-value" id="totalRent" style="color: var(--success);">--</div>
+            </div>
+
+            <div class="section-title" style="margin-top: 20px;">Physical Limits</div>
+            <div class="result-row">
+                <div class="result-label">Max Physical Seats</div>
+                <div class="result-value" id="maxSeats">--</div>
+            </div>
+            <div class="result-row">
+                <div class="result-label">Max Daily Customers</div>
+                <div class="result-value" id="maxDailyCustomers">--</div>
+                <small style="display: block; width: 100%; text-align: right; color: grey;">(at current
+                    Turnover)</small>
+            </div>
+
+            <div class="section-title" style="margin-top: 20px;">Monthly P&L</div>
+            <div class="result-row">
+                <div class="result-label">Gross Revenue (Est)</div>
+                <div class="result-value" id="plRevenue">--</div>
+            </div>
+            <div class="result-row">
+                <div class="result-label">- Total Rent</div>
+                <div class="result-value" id="plRent" style="color: var(--danger);">--</div>
+            </div>
+            <div class="result-row">
+                <div class="result-label">- Staffing Cost</div>
+                <div class="result-value" id="plStaff" style="color: var(--danger);">--</div>
+            </div>
+            <div class="result-row">
+                <div class="result-label">- COGS (30%)</div>
+                <div class="result-value" id="plCogs" style="color: var(--danger);">--</div>
+            </div>
+            <div class="result-row">
+                <div class="result-label">- Platform Fees</div>
+                <div class="result-value" id="plPlatform" style="color: var(--danger);">--</div>
+            </div>
+            <div class="result-row">
+                <div class="result-label">- Util & Tax</div>
+                <div class="result-value" id="plOverhead" style="color: var(--danger);">--</div>
+            </div>
+            <div class="result-row" style="border-top: 1px solid white; padding-top: 10px;">
+                <div class="result-label">Net Profit (EBITDA)</div>
+                <div class="result-value" id="plProfit">--</div>
+            </div>
+
+            <div class="section-title" style="margin-top: 20px;">Viability</div>
+
+            <div class="highlight-box">
+                <div class="final-label">Required Ticket Price</div>
+                <div class="final-number" id="ticketPrice">--</div>
+                <div class="final-label">per customer</div>
+            </div>
+
+            <p id="insightText" style="margin-top: 20px; font-size: 13px; line-height: 1.5; color: #94a3b8;"></p>
+        </div>
+    </div>
+
+    <!-- Mobile Footer -->
+    <div class="mobile-footer">
+        <div style="display: flex; flex-direction: column;">
+            <div style="font-size: 11px; color: var(--text-secondary);">NET PROFIT</div>
+            <div style="font-size: 16px; font-weight: 700; color: var(--success);" id="mobProfit">--</div>
+        </div>
+        <div style="font-size: 13px; font-weight: 600;" id="mobStatus">--</div>
+    </div>
+
+    <script>
+        const renoInput = document.getElementById('renoCost');
+        const paybackInput = document.getElementById('paybackYears');
+        const tenantSelect = document.getElementById('tenantType');
+        const customersInput = document.getElementById('dailyCustomers');
+        const slider = document.getElementById('trafficSlider');
+
+        // Capacity Elements
+        const totalPingInput = document.getElementById('totalPing');
+        const diningRatioInput = document.getElementById('diningRatio');
+        const densityInput = document.getElementById('density');
+        const turnoverInput = document.getElementById('turnover');
+
+        const BASE_RENT = 89000;
+
+        function formatCurrency(num) {
+            return new Intl.NumberFormat('zh-TW', { style: 'currency', currency: 'TWD', minimumFractionDigits: 0 }).format(num);
+        }
+
+        // Labor Elements
+        const managerCountInput = document.getElementById('managerCount');
+        const managerSalaryInput = document.getElementById('managerSalary');
+        const ftCountInput = document.getElementById('ftCount');
+        const ftSalaryInput = document.getElementById('ftSalary');
+        const ptHoursInput = document.getElementById('ptHours');
+        const ptRateInput = document.getElementById('ptRate');
+        const oncostInput = document.getElementById('laborOncost');
+
+        // Hidden Costs Inputs
+        const takeoutSlider = document.getElementById('takeoutSlider');
+        const takeoutInput = document.getElementById('takeoutInput');
+        const deliverySlider = document.getElementById('deliverySlider');
+        const deliveryInput = document.getElementById('deliveryInput');
+        const platformFeeInput = document.getElementById('platformFee');
+        const overheadPcInput = document.getElementById('overheadPc');
+
+        function calculate() {
+            // Economics Inputs
+            const cost = parseFloat(renoInput.value) || 0;
+            const years = parseFloat(paybackInput.value) || 5;
+            const rentRatio = parseFloat(tenantSelect.value);
+            const customers = parseFloat(customersInput.value) || 1;
+
+            // Capacity Inputs
+            const totalPing = parseFloat(totalPingInput.value) || 35;
+            const diningRatio = parseFloat(diningRatioInput.value) || 0.7;
+            const density = parseFloat(densityInput.value) || 1.3;
+            const turnover = parseFloat(turnoverInput.value) || 2.0;
+
+            // Labor Inputs
+            const mgrCount = parseFloat(managerCountInput.value) || 0;
+            const mgrSal = parseFloat(managerSalaryInput.value) || 0;
+            const ftCount = parseFloat(ftCountInput.value) || 0;
+            const ftSal = parseFloat(ftSalaryInput.value) || 0;
+            const ptHours = parseFloat(ptHoursInput.value) || 0;
+            const ptRate = parseFloat(ptRateInput.value) || 0;
+            const oncost = parseFloat(oncostInput.value) || 0;
+
+            // Hidden Costs Specs
+            const takeoutPc = parseFloat(takeoutInput.value) || 0;
+            const deliveryPc = parseFloat(deliveryInput.value) || 0;
+            const platformFee = parseFloat(platformFeeInput.value) || 35;
+            const overheadPc = parseFloat(overheadPcInput.value) || 15;
+
+            // 1. Capacity Calculation
+            const diningPing = totalPing * diningRatio;
+            const maxSeats = Math.floor(diningPing * density);
+            const maxDailyCustomers = Math.floor(maxSeats * turnover);
+
+            // Effective Seated Customers
+            const seatedCustomers = Math.ceil(customers * (1 - takeoutPc / 100));
+
+            document.getElementById('maxSeats').innerText = maxSeats;
+            document.getElementById('maxDailyCustomers').innerText = maxDailyCustomers;
+
+            // 2. Financials (Rent)
+            const extraMonthly = cost / (years * 12);
+            const totalRent = BASE_RENT + extraMonthly;
+
+            document.getElementById('extraRent').innerText = "+ " + formatCurrency(extraMonthly);
+            document.getElementById('totalRent').innerText = formatCurrency(totalRent);
+
+            // 3. Tenant Revenue Requirement (Ideal)
+            const reqRevenue = totalRent / rentRatio;
+            document.getElementById('monthlyRevenue').innerText = formatCurrency(reqRevenue);
+
+            // 4. Ticket Price
+            const dailyRevenue = reqRevenue / 30;
+            const ticket = dailyRevenue / customers;
+
+            document.getElementById('ticketPrice').innerText = formatCurrency(ticket);
+
+            // 5. P&L Calculation
+            // Payroll
+            const mgrCost = mgrCount * mgrSal;
+            const ftCost = ftCount * ftSal;
+            const ptCost = ptHours * ptRate * 30; // Monthly PT
+            const basePayroll = mgrCost + ftCost + ptCost;
+            const totalPayroll = basePayroll * (1 + oncost);
+
+            // COGS
+            const cogs = reqRevenue * 0.30;
+
+            // Delivery Platform Costs
+            const takeoutRevenue = reqRevenue * (takeoutPc / 100);
+            const deliveryRevenue = takeoutRevenue * (deliveryPc / 100);
+            const deliveryCost = deliveryRevenue * (platformFee / 100);
+
+            // Overheads (Utilities, Tax, Marketing)
+            const overheadCost = reqRevenue * (overheadPc / 100);
+
+            // Net Profit
+            const netProfit = reqRevenue - totalRent - totalPayroll - cogs - deliveryCost - overheadCost;
+
+            document.getElementById('plRevenue').innerText = formatCurrency(reqRevenue);
+            document.getElementById('plRent').innerText = "- " + formatCurrency(totalRent);
+            document.getElementById('plStaff').innerText = "- " + formatCurrency(totalPayroll);
+            document.getElementById('plCogs').innerText = "- " + formatCurrency(cogs);
+            document.getElementById('plPlatform').innerText = "- " + formatCurrency(deliveryCost);
+            document.getElementById('plOverhead').innerText = "- " + formatCurrency(overheadCost);
+
+            const profitEl = document.getElementById('plProfit');
+            profitEl.innerText = formatCurrency(netProfit);
+            profitEl.style.color = netProfit >= 0 ? 'var(--success)' : 'var(--danger)';
+
+
+            // Insight Logic
+            let insight = "";
+
+            // Check Capacity Constraint
+            if (seatedCustomers > maxDailyCustomers) {
+                insight += `<div style="color: var(--danger); margin-bottom: 10px;">⚠️ <b>Over Capacity:</b> Targets ${customers} total customers (<b>${seatedCustomers} seated</b>). Exceeds seated max of ~${maxDailyCustomers}. Increase Takeout or turnover.</div>`;
+            } else {
+                insight += `<div style="color: var(--text-secondary); margin-bottom: 10px; font-size: 13px;">ℹ️ <b>Capacity Check:</b> ${seatedCustomers} seated customers vs Max ${maxDailyCustomers} capacity. (Safe)</div>`;
             }
 
-            // Labor Elements
-            const managerCountInput = document.getElementById('managerCount');
-            const managerSalaryInput = document.getElementById('managerSalary');
-            const ftCountInput = document.getElementById('ftCount');
-            const ftSalaryInput = document.getElementById('ftSalary');
-            const ptHoursInput = document.getElementById('ptHours');
-            const ptRateInput = document.getElementById('ptRate');
-            const oncostInput = document.getElementById('laborOncost');
+            // Check Profitability
+            if (netProfit < 0) {
+                insight += `<div style="color: var(--danger); margin-bottom: 10px;">⚠️ <b>Business Fail:</b> Costs (Input: Staff, Rent, Platform Fees) exceed revenue.</div>`;
+            } else {
+                insight += `<div style="color: var(--success); margin-bottom: 10px;">💰 <b>Healthy Margin:</b> Net Profit ${formatCurrency(netProfit)}.</div>`;
+            }
 
-            // Hidden Costs Inputs
-            const takeoutSlider = document.getElementById('takeoutSlider');
-            const takeoutInput = document.getElementById('takeoutInput');
-            const deliverySlider = document.getElementById('deliverySlider');
-            const deliveryInput = document.getElementById('deliveryInput');
-            const platformFeeInput = document.getElementById('platformFee');
-            const overheadPcInput = document.getElementById('overheadPc');
+            if (ticket > 1000) {
+                insight += "⚠️ <b>High Risk:</b> Ticket price > $1000.";
+            } else if (ticket > 500) {
+                insight += "🔸 <b>Moderate Difficulty:</b> Ticket price > $500.";
+            } else {
+                insight += "✅ <b>Achievable Price:</b> Ticket under $500.";
+            }
+            document.getElementById('insightText').innerHTML = insight;
 
-            function calculate() {
-                // Economics Inputs
-                const cost = parseFloat(renoInput.value) || 0;
-                const years = parseFloat(paybackInput.value) || 5;
-                const rentRatio = parseFloat(tenantSelect.value);
-                const customers = parseFloat(customersInput.value) || 1;
+            // Mobile Footer Update
+            const mobProfit = document.getElementById('mobProfit');
+            const mobStatus = document.getElementById('mobStatus');
+            if (mobProfit) {
+                mobProfit.innerText = formatCurrency(netProfit);
+                mobProfit.style.color = netProfit >= 0 ? 'var(--success)' : 'var(--danger)';
 
-                // Capacity Inputs
-                const totalPing = parseFloat(totalPingInput.value) || 35;
-                const diningRatio = parseFloat(diningRatioInput.value) || 0.7;
-                const density = parseFloat(densityInput.value) || 1.3;
-                const turnover = parseFloat(turnoverInput.value) || 2.0;
-
-                // Labor Inputs
-                const mgrCount = parseFloat(managerCountInput.value) || 0;
-                const mgrSal = parseFloat(managerSalaryInput.value) || 0;
-                const ftCount = parseFloat(ftCountInput.value) || 0;
-                const ftSal = parseFloat(ftSalaryInput.value) || 0;
-                const ptHours = parseFloat(ptHoursInput.value) || 0;
-                const ptRate = parseFloat(ptRateInput.value) || 0;
-                const oncost = parseFloat(oncostInput.value) || 0;
-
-                // Hidden Costs Specs
-                const takeoutPc = parseFloat(takeoutInput.value) || 0;
-                const deliveryPc = parseFloat(deliveryInput.value) || 0;
-                const platformFee = parseFloat(platformFeeInput.value) || 35;
-                const overheadPc = parseFloat(overheadPcInput.value) || 15;
-
-                // 1. Capacity Calculation
-                const diningPing = totalPing * diningRatio;
-                const maxSeats = Math.floor(diningPing * density);
-                const maxDailyCustomers = Math.floor(maxSeats * turnover);
-
-                // Effective Seated Customers
-                const seatedCustomers = Math.ceil(customers * (1 - takeoutPc / 100));
-
-                document.getElementById('maxSeats').innerText = maxSeats;
-                document.getElementById('maxDailyCustomers').innerText = maxDailyCustomers;
-
-                // 2. Financials (Rent)
-                const extraMonthly = cost / (years * 12);
-                const totalRent = BASE_RENT + extraMonthly;
-
-                document.getElementById('extraRent').innerText = "+ " + formatCurrency(extraMonthly);
-                document.getElementById('totalRent').innerText = formatCurrency(totalRent);
-
-                // 3. Tenant Revenue Requirement (Ideal)
-                const reqRevenue = totalRent / rentRatio;
-                document.getElementById('monthlyRevenue').innerText = formatCurrency(reqRevenue);
-
-                // 4. Ticket Price
-                const dailyRevenue = reqRevenue / 30;
-                const ticket = dailyRevenue / customers;
-
-                document.getElementById('ticketPrice').innerText = formatCurrency(ticket);
-
-                // 5. P&L Calculation
-                // Payroll
-                const mgrCost = mgrCount * mgrSal;
-                const ftCost = ftCount * ftSal;
-                const ptCost = ptHours * ptRate * 30; // Monthly PT
-                const basePayroll = mgrCost + ftCost + ptCost;
-                const totalPayroll = basePayroll * (1 + oncost);
-
-                // COGS
-                const cogs = reqRevenue * 0.30;
-
-                // Delivery Platform Costs
-                // Revenue from Takeout = reqRevenue * (takeoutPc/100)
-                // Revenue from Platform = TakeoutRev * (deliveryPc/100)
-                // Cost = PlatformRev * (platformFee/100)
-                const takeoutRevenue = reqRevenue * (takeoutPc / 100);
-                const deliveryRevenue = takeoutRevenue * (deliveryPc / 100);
-                const deliveryCost = deliveryRevenue * (platformFee / 100);
-
-                // Overheads (Utilities, Tax, Marketing)
-                const overheadCost = reqRevenue * (overheadPc / 100);
-
-                // Net Profit
-                const netProfit = reqRevenue - totalRent - totalPayroll - cogs - deliveryCost - overheadCost;
-
-                document.getElementById('plRevenue').innerText = formatCurrency(reqRevenue);
-                document.getElementById('plRent').innerText = "- " + formatCurrency(totalRent);
-                document.getElementById('plStaff').innerText = "- " + formatCurrency(totalPayroll);
-                document.getElementById('plCogs').innerText = "- " + formatCurrency(cogs);
-                document.getElementById('plPlatform').innerText = "- " + formatCurrency(deliveryCost);
-                document.getElementById('plOverhead').innerText = "- " + formatCurrency(overheadCost);
-
-                const profitEl = document.getElementById('plProfit');
-                profitEl.innerText = formatCurrency(netProfit);
-                profitEl.style.color = netProfit >= 0 ? 'var(--success)' : 'var(--danger)';
-
-
-                // Insight Logic
-                let insight = "";
-
-                // Check Capacity Constraint
                 if (seatedCustomers > maxDailyCustomers) {
-                    insight += `<div style="color: var(--danger); margin-bottom: 10px;">⚠️ <b>Over Capacity:</b> Targets ${customers} total customers (<b>${seatedCustomers} seated</b>). Exceeds seated max of ~${maxDailyCustomers}. Increase Takeout or turnover.</div>`;
+                    mobStatus.innerText = "⚠️ Over Cap";
+                    mobStatus.style.color = "var(--danger)";
                 } else {
-                    insight += `<div style="color: var(--text-secondary); margin-bottom: 10px; font-size: 13px;">ℹ️ <b>Capacity Check:</b> ${seatedCustomers} seated customers vs Max ${maxDailyCustomers} capacity. (Safe)</div>`;
-                }
-
-                // Check Profitability
-                if (netProfit < 0) {
-                    insight += `<div style="color: var(--danger); margin-bottom: 10px;">⚠️ <b>Business Fail:</b> Costs (Input: Staff, Rent, Platform Fees) exceed revenue.</div>`;
-                } else {
-                    insight += `<div style="color: var(--success); margin-bottom: 10px;">💰 <b>Healthy Margin:</b> Net Profit ${formatCurrency(netProfit)}.</div>`;
-                }
-
-                if (ticket > 1000) {
-                    insight += "⚠️ <b>High Risk:</b> Ticket price > $1000.";
-                } else if (ticket > 500) {
-                    insight += "🔸 <b>Moderate Difficulty:</b> Ticket price > $500.";
-                } else {
-                    insight += "✅ <b>Achievable Price:</b> Ticket under $500.";
-                }
-                document.getElementById('insightText').innerHTML = insight;
-
-                // Mobile Footer Update
-                const mobProfit = document.getElementById('mobProfit');
-                const mobStatus = document.getElementById('mobStatus');
-                if (mobProfit) {
-                    mobProfit.innerText = formatCurrency(netProfit);
-                    mobProfit.style.color = netProfit >= 0 ? 'var(--success)' : 'var(--danger)';
-
-                    if (seatedCustomers > maxDailyCustomers) {
-                        mobStatus.innerText = "⚠️ Over Cap";
-                        mobStatus.style.color = "var(--danger)";
-                    } else {
-                        mobStatus.innerText = "✅ Cap Safe";
-                        mobStatus.style.color = "var(--success)";
-                    }
+                    mobStatus.innerText = "✅ Cap Safe";
+                    mobStatus.style.color = "var(--success)";
                 }
             }
+        }
 
-            // Listeners
-            tenantSelect.addEventListener('change', (e) => {
-                const selectedOption = e.target.options[e.target.selectedIndex];
-                densityInput.value = selectedOption.getAttribute('data-density');
-                turnoverInput.value = selectedOption.getAttribute('data-turnover');
+        // Listeners
+        tenantSelect.addEventListener('change', (e) => {
+            const selectedOption = e.target.options[e.target.selectedIndex];
+            densityInput.value = selectedOption.getAttribute('data-density');
+            turnoverInput.value = selectedOption.getAttribute('data-turnover');
 
-                // Update Takeout
-                const takeoutVal = selectedOption.getAttribute('data-takeout') || 0;
-                takeoutInput.value = takeoutVal;
-                takeoutSlider.value = takeoutVal;
-
-                calculate();
-            });
-
-            // Gather inputs
-            const laborInputs = [managerCountInput, managerSalaryInput, ftCountInput, ftSalaryInput, ptHoursInput, ptRateInput, oncostInput];
-            const hiddenInputs = [takeoutSlider, takeoutInput, deliverySlider, deliveryInput, platformFeeInput, overheadPcInput];
-            const ecoInputs = [renoInput, paybackInput, tenantSelect, customersInput];
-            const capInputs = [totalPingInput, diningRatioInput, densityInput, turnoverInput];
-
-            const allInputs = [...ecoInputs, ...capInputs, ...laborInputs, ...hiddenInputs];
-            allInputs.forEach(el => el.addEventListener('input', calculate));
-
-            slider.addEventListener('input', (e) => {
-                customersInput.value = e.target.value;
-                calculate();
-            });
-
-            customersInput.addEventListener('input', (e) => {
-                slider.value = e.target.value;
-                calculate();
-            });
-
-            // Sync Sliders
-            takeoutSlider.addEventListener('input', (e) => {
-                takeoutInput.value = e.target.value;
-                calculate();
-            });
-            takeoutInput.addEventListener('input', (e) => {
-                takeoutSlider.value = e.target.value;
-                calculate();
-            });
-
-            deliverySlider.addEventListener('input', (e) => {
-                deliveryInput.value = e.target.value;
-                calculate();
-            });
-            deliveryInput.addEventListener('input', (e) => {
-                deliverySlider.value = e.target.value;
-                calculate();
-            });
+            // Update Takeout
+            const takeoutVal = selectedOption.getAttribute('data-takeout') || 0;
+            takeoutInput.value = takeoutVal;
+            takeoutSlider.value = takeoutVal;
 
             calculate();
-        </script>
+        });
 
-        <div class="mobile-footer">
-            <div style="display: flex; flex-direction: column;">
-                <div style="font-size: 11px; color: var(--text-secondary);">NET PROFIT</div>
-                <div style="font-size: 16px; font-weight: 700; color: var(--success);" id="mobProfit">--</div>
-            </div>
-            <div style="font-size: 13px; font-weight: 600;" id="mobStatus">--</div>
-        </div>
+        // Gather inputs
+        const laborInputs = [managerCountInput, managerSalaryInput, ftCountInput, ftSalaryInput, ptHoursInput, ptRateInput, oncostInput];
+        const hiddenInputs = [takeoutSlider, takeoutInput, deliverySlider, deliveryInput, platformFeeInput, overheadPcInput];
+        const ecoInputs = [renoInput, paybackInput, tenantSelect, customersInput];
+        const capInputs = [totalPingInput, diningRatioInput, densityInput, turnoverInput];
+
+        const allInputs = [...ecoInputs, ...capInputs, ...laborInputs, ...hiddenInputs];
+        allInputs.forEach(el => el.addEventListener('input', calculate));
+
+        slider.addEventListener('input', (e) => {
+            customersInput.value = e.target.value;
+            calculate();
+        });
+
+        customersInput.addEventListener('input', (e) => {
+            slider.value = e.target.value;
+            calculate();
+        });
+
+        // Sync Sliders
+        takeoutSlider.addEventListener('input', (e) => {
+            takeoutInput.value = e.target.value;
+            calculate();
+        });
+        takeoutInput.addEventListener('input', (e) => {
+            takeoutSlider.value = e.target.value;
+            calculate();
+        });
+
+        deliverySlider.addEventListener('input', (e) => {
+            deliveryInput.value = e.target.value;
+            calculate();
+        });
+        deliveryInput.addEventListener('input', (e) => {
+            deliverySlider.value = e.target.value;
+            calculate();
+        });
+
+        calculate();
+    </script>
+
 </body>
 
 </html>
